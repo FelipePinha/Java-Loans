@@ -23,6 +23,10 @@ public class CustomerLoanService {
             loans.add(new LoansResponse(LoanType.PERSONAL, loan.getPersonalLoanInterestRate()));
         }
 
+        if(loan.isConsignmentLoanAvailable()) {
+            loans.add(new LoansResponse(LoanType.CONSIGNMENT, loan.getConsignmentLoanInterestRate()));
+        }
+
         return new CustomerLoanResponse(request.name(), loans);
     }
 }
