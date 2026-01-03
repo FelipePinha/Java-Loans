@@ -1,13 +1,25 @@
 package tech.pinhadev.loans.domain;
 
 public class Loan {
-    private Customer customer;
+    private final Customer customer;
 
     public Loan(Customer customer) {
         this.customer = customer;
     }
 
     public boolean isPersonalLoanAvailable() {
+        return basicLoan();
+    }
+
+    public boolean isConsignmentLoanAvailable() {
+        return customer.isEqualOrHigherThan(5000.0);
+    }
+    
+    public boolean isGuaranteedLoanAvailable() {
+        return basicLoan();
+    }
+
+    private boolean basicLoan() {
         if(customer.isEqualOrLowerThan(3000.0)) {
             return true;
         }
@@ -15,10 +27,6 @@ public class Loan {
         return customer.isBetween(3000.0, 5000.0)
                 && customer.isCustomerAgeBelow(30)
                 && customer.isFromLocation("sp");
-    }
-
-    public boolean isConsignmentLoanAvailable() {
-        return customer.isEqualOrHigherThan(5000.0);
     }
 
     public double getPersonalLoanInterestRate() {
@@ -32,6 +40,14 @@ public class Loan {
     public double getConsignmentLoanInterestRate() {
         if(isConsignmentLoanAvailable()) {
             return 2.0;
+        }
+
+        throw new LoanNotAvailableException();
+    }
+
+    public double getGuaranteedInterestRate() {
+        if(isPersonalLoanAvailable()) {
+            return 3.0;
         }
 
         throw new LoanNotAvailableException();

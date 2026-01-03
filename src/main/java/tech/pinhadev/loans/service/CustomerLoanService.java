@@ -27,6 +27,10 @@ public class CustomerLoanService {
             loans.add(new LoansResponse(LoanType.CONSIGNMENT, loan.getConsignmentLoanInterestRate()));
         }
 
+        if(loan.isGuaranteedLoanAvailable()) {
+            loans.add(new LoansResponse(LoanType.GUARANTEED, loan.getGuaranteedInterestRate()));
+        }
+
         return new CustomerLoanResponse(request.name(), loans);
     }
 }
